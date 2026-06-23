@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet user-secrets *)",
+      "PowerShell($dir = \"$env:APPDATA\\\\Microsoft\\\\UserSecrets\\\\7ae6b0fe-852c-4d66-82b8-9a13ea74d670\"; New-Item -ItemType Directory -Force -Path $dir | Out-Null; Test-Path $dir)",
+      "PowerShell($env:PATH -split ';' | Select-String -SimpleMatch 'dotnet'; Write-Output '---'; [Environment]::GetEnvironmentVariable\\('PATH','User'\\) -split ';' | Select-String -SimpleMatch 'dotnet'; Write-Output '---'; [Environment]::GetEnvironmentVariable\\('PATH','Machine'\\) -split ';' | Select-String -SimpleMatch 'dotnet')"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+.todo-list {
+  max-width: 32rem;
+  margin: 2rem auto;
+  font-family: system-ui, sans-serif;
+
+  .add-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    input {
+      flex: 1;
+      padding: 0.5rem;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e0e0e0;
+
+    &.done span {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    &.empty {
+      color: #999;
+      justify-content: flex-start;
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<div class="todo-list">
+  <h1>Todos</h1>
+
+  <form class="add-form" (ngSubmit)="add()">
+    <input type="text" name="newTitle" [(ngModel)]="newTitle" placeholder="What needs doing?" />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    @for (todo of todos(); track todo.id) {
+      <li [class.done]="todo.isDone">
+        <label>
+          <input type="checkbox" [checked]="todo.isDone" (change)="toggleDone(todo)" />
+          <span>{{ todo.title }}</span>
+        </label>
+        <button type="button" (click)="remove(todo)">Delete</button>
+      </li>
+    } @empty {
+      <li class="empty">No todos yet — add one above.</li>
+    }
+  </ul>
+</div>
