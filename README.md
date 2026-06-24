@@ -21,3 +21,13 @@ api:
 
 frontend: 
 * `cd frontend && ng serve`
+
+
+
+### K8s locally
+you'll need kubectl and minikube.
+The files are in k8s and there's also k8s/README.md which gives you steps and explains them.
+
+
+
+### 
