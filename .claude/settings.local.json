@@ -3,7 +3,10 @@
     "allow": [
       "Bash(dotnet user-secrets *)",
       "PowerShell($dir = \"$env:APPDATA\\\\Microsoft\\\\UserSecrets\\\\7ae6b0fe-852c-4d66-82b8-9a13ea74d670\"; New-Item -ItemType Directory -Force -Path $dir | Out-Null; Test-Path $dir)",
-      "PowerShell($env:PATH -split ';' | Select-String -SimpleMatch 'dotnet'; Write-Output '---'; [Environment]::GetEnvironmentVariable\\('PATH','User'\\) -split ';' | Select-String -SimpleMatch 'dotnet'; Write-Output '---'; [Environment]::GetEnvironmentVariable\\('PATH','Machine'\\) -split ';' | Select-String -SimpleMatch 'dotnet')"
+      "PowerShell($env:PATH -split ';' | Select-String -SimpleMatch 'dotnet'; Write-Output '---'; [Environment]::GetEnvironmentVariable\\('PATH','User'\\) -split ';' | Select-String -SimpleMatch 'dotnet'; Write-Output '---'; [Environment]::GetEnvironmentVariable\\('PATH','Machine'\\) -split ';' | Select-String -SimpleMatch 'dotnet')",
+      "PowerShell(kubectl config get-contexts 2>&1; Write-Output '---'; kubectl version --client 2>&1; Write-Output '---docker---'; docker context ls 2>&1; Write-Output '---minikube---'; \\(Get-Command minikube -ErrorAction SilentlyContinue\\).Source; Write-Output '---kind---'; \\(Get-Command kind -ErrorAction SilentlyContinue\\).Source)",
+      "PowerShell(kubectl cluster-info 2>&1)",
+      "PowerShell(kubectl get nodes 2>&1)"
     ]
   }
 }
